@@ -11,17 +11,22 @@
 <meta property="og:type" content="website">
 <meta property="og:title" content="재홍 ♥ 지나 결혼합니다">
 <meta property="og:description" content="2027.04.11 일요일 오전 11:00 · 삼성전자 서초사옥 웨딩홀">
-<meta property="og:image" content="https://jaehonglee92.github.io/img/og.jpg">
+<meta property="og:image" content="https://jaehonglee92.github.io/img/og_card.jpg">
+<meta property="og:image:alt" content="The wedding of JAEHONG and JINA, 2027.04.11 일요일 오전 11:00">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:url" content="https://jaehonglee92.github.io/">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=Gowun+Batang:wght@400;700&family=Sacramento&family=Press+Start+2P&display=swap" rel="stylesheet">
 <script>
   document.documentElement.classList.add('js');
   // 인트로 동안 표지를 숨겨 둔다 ('동작 줄이기' 설정이면 인트로 없이 바로 표지)
-  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  // 한 번 본 사람은 다시 열 때 바로 표지 (당일 위치 확인 등). 주소 끝에 ?intro 를 붙이면 다시 재생
+  let introSeen = false;
+  try { introSeen = !!localStorage.getItem('introSeen') && !/[?&]intro(=|&|$)/.test(location.search); } catch (e) {}
+  if (!introSeen && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
     document.documentElement.classList.add('intro-active', 'intro-hold', 'intro-hold-couple');
     if ('scrollRestoration' in history) history.scrollRestoration = 'manual';   // 새로고침해도 표지부터
     setTimeout(() => { document.documentElement.classList.remove('intro-active', 'intro-hold', 'intro-hold-couple'); document.getElementById('intro')?.remove(); }, 9000);   // 만일을 위한 안전장치
@@ -85,6 +90,13 @@
   .map { width: 100%; height: auto; margin: 28px 0 10px; }   /* img/map-t.png: 흰 바탕을 미리 투명하게 만든 약도 */
   .btns { display: flex; gap: 8px; justify-content: center; margin: 14px 0 44px; }
   .btns a, .btns button { flex: 1; max-width: 130px; padding: 10px 0; font: 700 13px 'Gowun Batang', serif; color: #2b2622; background: rgba(255, 255, 255, .65); border: 1px solid rgba(150, 125, 90, .14); border-radius: 6px; text-decoration: none; cursor: pointer; }
+  .btns.one { margin: 30px 0 0; }
+  .btns.one a { max-width: 180px; }
+  .share { padding-top: 8px; padding-bottom: 0; }
+  .share .note { font-size: 14px; color: #6b635b; }
+  .share .btns { margin: 16px 0 0; }
+  .share .btns button { max-width: 150px; }
+  .share .btns [hidden] { display: none; }
   .ways { text-align: left; display: grid; gap: 22px; }
   .ways h3 { font-size: 16px; font-weight: 700; margin-bottom: 6px; }
   .ways p { font-size: 13.5px; line-height: 1.75; }
@@ -259,6 +271,7 @@
         <span class="sun">25</span><span>26</span><span>27</span><span>28</span><span>29</span><span>30</span><span></span>
       </div>
     </div>
+    <div class="btns one"><a id="addCal" href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=%EC%9E%AC%ED%99%8D%20%E2%99%A5%20%EC%A7%80%EB%82%98%20%EA%B2%B0%ED%98%BC%EC%8B%9D&amp;dates=20270411T110000%2F20270411T130000&amp;ctz=Asia%2FSeoul&amp;location=%EC%82%BC%EC%84%B1%EC%A0%84%EC%9E%90%20%EC%84%9C%EC%B4%88%EC%82%AC%EC%98%A5%20%EC%9B%A8%EB%94%A9%ED%99%80%20(%EC%84%9C%EC%9A%B8%20%EC%84%9C%EC%B4%88%EA%B5%AC%20%EC%84%9C%EC%B4%88%EB%8C%80%EB%A1%9C74%EA%B8%B8%2011%20%EC%82%BC%EC%84%B1%EC%A0%84%EC%9E%90%EB%B9%8C%EB%94%A9%205F%20%EB%8B%A4%EB%AA%A9%EC%A0%81%ED%99%80)&amp;details=%EB%AA%A8%EB%B0%94%EC%9D%BC%20%EC%B2%AD%EC%B2%A9%EC%9E%A5%20https%3A%2F%2Fjaehonglee92.github.io%2F" target="_blank" rel="noopener">캘린더에 일정 추가</a></div>
   </section>
 
   <section class="dday">
@@ -344,6 +357,11 @@
     </form>
     <ul class="gb-list" id="gbList"></ul>
     <button type="button" class="gb-more" id="gbMore" hidden>더보기</button>
+  </section>
+
+  <section class="share">
+    <p class="note">소중한 분들께 함께 전해 주세요.</p>
+    <div class="btns"><button type="button" id="shareBtn" hidden>청첩장 공유하기</button><button type="button" id="copyLink">링크 복사</button></div>
   </section>
 
   <footer>재홍 &amp; 지나<br><span>2027.04.11</span></footer>
@@ -537,6 +555,27 @@
     .then(() => alert(msg), () => prompt('아래 내용을 길게 눌러 복사하세요.', text));
   document.getElementById('copy').onclick = () => copyText(document.getElementById('addr').textContent, '주소가 복사되었습니다.');
   document.querySelectorAll('[data-copy]').forEach(b => b.onclick = () => copyText(b.dataset.copy, '계좌번호가 복사되었습니다.'));
+
+  // ── 공유 ── 휴대폰 공유창(카카오톡·문자 등)이 되는 곳에서만 공유 버튼을 보이고, 링크 복사는 어디서나
+  const SITE = 'https://jaehonglee92.github.io/';
+  const shareBtn = document.getElementById('shareBtn');
+  if (navigator.share) {
+    shareBtn.hidden = false;
+    shareBtn.onclick = () => navigator.share({ title: '재홍 ♥ 지나 결혼합니다', text: '2027.04.11 일요일 오전 11:00 · 삼성전자 서초사옥 웨딩홀', url: SITE }).catch(() => {});
+  }
+  document.getElementById('copyLink').onclick = () => copyText(SITE, '청첩장 링크가 복사되었습니다.');
+
+  // ── 캘린더에 일정 추가 ── 아이폰은 기본 캘린더(wedding.ics), 그 밖에는 구글 캘린더.
+  // 카카오톡 안 브라우저에서는 일정 파일/앱 연결이 막혀 있어 기본 브라우저로 넘겨서 연다
+  {
+    const a = document.getElementById('addCal');
+    const ios = /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+    const kakao = /KAKAOTALK/i.test(navigator.userAgent);
+    let url = ios ? SITE + 'wedding.ics' : a.href;
+    if (kakao) url = 'kakaotalk://web/openExternal?url=' + encodeURIComponent(url);
+    a.href = url;
+    if (ios || kakao) a.removeAttribute('target');
+  }
 
   // ── D-DAY ── 한국 시간 2027-04-11 11:00 기준 (하객 폰의 시간대와 무관)
   const WEDDING = Date.parse('2027-04-11T11:00:00+09:00');
@@ -771,7 +810,9 @@
       });
     }
 
+    const markSeen = () => { try { localStorage.setItem('introSeen', '1'); } catch (e) {} };
     function handoff() {                                       // 진짜 날짜로 교체, 이어서 '일요일 오전 11:00'
+      markSeen();
       target.style.transition = 'none';
       root.classList.remove('intro-hold', 'intro-hold-couple');
       mg.remove(); unblock(); alive = false;
@@ -779,6 +820,7 @@
     }
 
     function skip() {
+      markSeen();
       alive = false; timers.forEach(clearTimeout);
       root.classList.remove('intro-active', 'intro-hold', 'intro-hold-couple');
       mg.classList.add('out'); unblock();

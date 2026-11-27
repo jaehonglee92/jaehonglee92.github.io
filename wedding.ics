@@ -1,0 +1,22 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//jaehong-jina//wedding//KO
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:20270411-jaehong-jina-wedding@jaehonglee92.github.io
+DTSTAMP:20261127T000000Z
+DTSTART:20270411T020000Z
+DTEND:20270411T040000Z
+SUMMARY:재홍 ♥ 지나 결혼식
+LOCATION:삼성전자 서초사옥 웨딩홀 (서울 서초구 서초대로
+ 74길 11 삼성전자빌딩 5F 다목적홀)
+DESCRIPTION:모바일 청첩장 https://jaehonglee92.github.io/
+URL:https://jaehonglee92.github.io/
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:내일은 재홍 ♥ 지나 결혼식
+TRIGGER:-P1D
+END:VALARM
+END:VEVENT
+END:VCALENDAR
