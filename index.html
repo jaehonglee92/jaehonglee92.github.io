@@ -503,7 +503,7 @@
   addEventListener('resize', () => { if (lb.open) track.scrollLeft = cur * track.clientWidth; });   // 화면 회전 시 보던 사진 유지
 
   // ── 방명록 ── 구글 시트(Apps Script 웹 앱)에 저장. 주소를 넣기 전에는 '곧 열립니다'로 표시
-  const GUESTBOOK_URL = '';   // ← Apps Script 웹 앱 주소 (https://script.google.com/macros/s/…/exec)
+  const GUESTBOOK_URL = 'https://script.google.com/macros/s/AKfycbzKTUikIs8x_8exPrItUD7q5CgE9SyKceWHNl9X4WFTjxbz4aDLYC8DhUiGgV3p81zO/exec';   // Apps Script 웹 앱 주소
   const gbForm = document.getElementById('gbForm'), gbList = document.getElementById('gbList'),
         gbMore = document.getElementById('gbMore'), gbStatus = document.getElementById('gbStatus');
   let gbItems = [], gbShown = 5;
